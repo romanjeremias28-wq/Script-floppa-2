@@ -1,0 +1,30 @@
+script.lua --[[ 
+    RAISE A FLOPPA 2 - AUTO GOLD SCRIPT
+    Este es el contenido de tu archivo .lua
+]]
+
+local player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+local root = char:WaitForChild("HumanoidRootPart")
+
+print("Script Cargado con Éxito!")
+
+-- Bucle infinito de recolección
+_G.RecoleccionActiva = true -- Puedes cambiarlo a false para detenerlo
+
+task.spawn(function()
+    while _G.RecoleccionActiva do
+        -- Buscamos en el Workspace los objetos de valor
+        for _, v in pairs(workspace:GetChildren()) do
+            -- Raise a Floppa 2 usa nombres como "Gold", "Money" o "Bill"
+            if v.Name == "Gold" or v.Name == "Money" or v.Name == "Bill" then
+                if v:IsA("BasePart") then
+                    v.CFrame = root.CFrame -- Lo trae hacia ti al instante
+                elseif v:IsA("Model") and v.PrimaryPart then
+                    v:SetPrimaryPartCFrame(root.CFrame)
+                end
+            end
+        end
+        task.wait(0.1) -- Velocidad de recolección (muy rápida)
+    end
+end)
